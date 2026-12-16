@@ -1,0 +1,28 @@
+[build]
+  command = "npm install && npm run build"
+  publish = "dist"
+
+# Replace the placeholder with your deployed API hostname before publishing.
+[[redirects]]
+  from = "/api/*"
+  to = "https://YOUR-API-SERVICE.onrender.com/api/:splat"
+  status = 200
+  force = true
+
+# Public report URLs are handled by the React app; it fetches report data from /api.
+[[redirects]]
+  from = "/r/*"
+  to = "/index.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/og/*"
+  to = "https://YOUR-API-SERVICE.onrender.com/og/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/report/*"
+  to = "/index.html"
+  status = 200
