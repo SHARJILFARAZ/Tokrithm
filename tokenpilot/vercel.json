@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {"source":"/api/:path*","destination":"https://YOUR-RENDER-SERVICE.onrender.com/api/:path*"},
+    {"source":"/r/:path*","destination":"https://YOUR-RENDER-SERVICE.onrender.com/r/:path*"},
+    {"source":"/og/:path*","destination":"https://YOUR-RENDER-SERVICE.onrender.com/og/:path*"},
+    {"source":"/report/:path*","destination":"/index.html"}
+  ]
+}
