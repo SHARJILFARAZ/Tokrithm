@@ -1,9 +1,9 @@
 services:
   - type: web
-    name: tokrithm-api
+    name: tokrithm
     runtime: node
     plan: starter
-    buildCommand: npm install && npm run build
+    buildCommand: npm ci && npm run build
     startCommand: npm run start
     healthCheckPath: /api/health
     envVars:
@@ -17,5 +17,23 @@ services:
         sync: false
       - key: OPENAI_API_KEY
         sync: false
+      - key: OPENAI_BASE_URL
+        value: https://api.groq.com/openai/v1
+      - key: OPENAI_MODEL
+        value: openai/gpt-oss-120b
+      - key: LLM_INPUT_PRICE_PER_MILLION
+        value: 0.33
+      - key: LLM_OUTPUT_PRICE_PER_MILLION
+        value: 0.71
+      - key: LLM_MAX_COMPLETION_TOKENS
+        value: 4000
+      - key: DAILY_LLM_BUDGET_USD
+        value: 5
+      - key: MAX_INTAKE_CHARS
+        value: 4000
+      - key: TRUST_PROXY
+        value: true
       - key: RESEND_API_KEY
+        sync: false
+      - key: EMAIL_FROM
         sync: false

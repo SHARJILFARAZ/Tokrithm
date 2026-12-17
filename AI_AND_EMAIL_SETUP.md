@@ -11,6 +11,8 @@ OPENAI_BASE_URL=https://api.groq.com/openai/v1
 OPENAI_MODEL=openai/gpt-oss-120b
 LLM_INPUT_PRICE_PER_MILLION=0.33
 LLM_OUTPUT_PRICE_PER_MILLION=0.71
+LLM_MAX_COMPLETION_TOKENS=4000
+DAILY_LLM_BUDGET_USD=5
 ```
 
 Groq's free/developer access is subject to rate limits and model availability; it is not unlimited or guaranteed free. The GPT-OSS 120B model page currently lists $0.33/M input and $0.71/M output. Recheck the provider's current price and rate limits before deployment.
@@ -26,7 +28,7 @@ AI intake also requires Supabase because the app reserves the daily $5 LLM budge
 ```env
 RESEND_API_KEY=re_xxxxxxxxx
 EMAIL_FROM=Tokrithm Reports <reports@your-verified-domain.com>
-APP_URL=https://your-frontend-domain.com
+APP_URL=https://your-tokrithm-service.onrender.com
 ```
 
 Use an address on the verified domain. Do not use `reports@example.com` in production. For limited testing, Resend may allow its onboarding sender, but recipient restrictions can apply; follow the current Resend dashboard instructions.
@@ -38,7 +40,7 @@ Use an address on the verified domain. Do not use `reports@example.com` in produ
 - Restart `npm run dev` after changing environment variables.
 
 ## Deployment
-- Put secrets in the backend host's environment-variable settings, not in Vercel/Netlify frontend build variables unless the variable is explicitly a public URL.
-- Set `APP_URL` to the deployed frontend origin, without a trailing slash.
-- Configure `EMAIL_FROM` to the verified sender.
-- Ensure the frontend `/api/*` rewrite targets the deployed backend and `/r/*` serves the SPA.
+- Put secrets in the Render service environment settings. Never add provider or Supabase secrets to frontend variables.
+- Deploy the single same-origin Express + Vite service using `render.yaml`.
+- Set `APP_URL` to the Render service URL, without a trailing slash.
+- Configure `EMAIL_FROM` to the verified sender. Express serves the frontend, `/api/*`, `/r/:id`, `/report/:id`, and `/og/:id.svg` from one origin.

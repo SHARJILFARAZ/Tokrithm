@@ -12,12 +12,12 @@
 
 | Provider | Frontier | Balanced | Economy | Evidence and judgment |
 |---|---|---|---|---|
-| OpenAI | GPT-6.3 Astra | GPT-6.2 Sol | GPT-6 Luna | Provider's official pricing/model catalog establishes model identity and relative product positioning. Exact task tier is our heuristic; test on private evals. [Pricing](https://developers.openai.com/api/docs/pricing) |
+| OpenAI | GPT-6.2 Astra | GPT-6.2 Sol | GPT-6 Luna | Provider's official pricing/model catalog establishes model identity and relative product positioning. Exact task tier is our heuristic; test on private evals. [Pricing](https://developers.openai.com/api/docs/pricing) |
 | Anthropic | Claude Fable 5.2 | Claude Sonnet 5.5 | Claude Haiku 5.5 | Anthropic explicitly positions Fable for demanding reasoning, Sonnet for scoped coding/enterprise tasks, and Haiku for high-volume classification/extraction/routing. [Choosing a model](https://platform.claude.com/docs/en/about-claude/models/choosing-a-model) |
 | Google | Gemini 3.1 Pro Preview | Gemini 3.5 Flash | Gemini 3.1 Flash-Lite | Provider family/price positioning and public docs; the preview model's production stability must be considered. [Model Garden pricing](https://cloud.google.com/model-garden/pricing) |
 | Mistral | Mistral Large 4 | Mistral Small 4 | Ministral 3 3B | Mistral describes Large 4 as its most capable generalist, Small 4 as hybrid reasoning/coding/instruct, and Ministral 3B as a small model family. [Models](https://docs.mistral.ai/models) |
-| DeepSeek | DeepSeek V4-Pro | DeepSeek V4.1 Flash | DeepSeek V4.1 Flash (profile only) | Official pricing docs show two SKUs and different rates. Economy is a routing profile on the same Flash SKU, not a separate cheaper model. API ID for Flash is `deepseek-flash`. [Pricing](https://api-docs.deepseek.com/quick_start/pricing/) |
-| Groq hosted open weights | GPT OSS 120B | Qwen 3.8 27B | GPT OSS 20B | Hosted model pages establish IDs and published prices; tier placement remains a heuristic, not a cross-model benchmark claim. [Groq models](https://console.groq.com/docs/models) · [GPT OSS 120B](https://console.groq.com/docs/model/openai/gpt-oss-120b) · [GPT OSS 20B](https://console.groq.com/docs/model/openai/gpt-oss-20b) |
+| DeepSeek | DeepSeek V4-Pro | DeepSeek V4.1 Flash | — (no separate economy SKU) | Official pricing docs show two SKUs and different rates. Economy is a routing profile on the same Flash SKU, not a separate cheaper model. API ID for Flash is `deepseek-flash`. [Pricing](https://api-docs.deepseek.com/quick_start/pricing/) |
+| Groq hosted open weights | — (no independent parity evidence in this app) | GPT OSS 120B; Qwen 3.8 27B | GPT OSS 20B | Hosted model pages establish IDs and published prices. GPT OSS 120B is treated as balanced in Tokrithm despite Groq's 'frontier-grade' positioning; the app has no independent benchmark demonstrating parity with frontier proprietary models. [Groq models](https://console.groq.com/docs/models) · [GPT OSS 120B](https://console.groq.com/docs/model/openai/gpt-oss-120b) · [GPT OSS 20B](https://console.groq.com/docs/model/openai/gpt-oss-20b) |
 
 ## Task-type mapping
 

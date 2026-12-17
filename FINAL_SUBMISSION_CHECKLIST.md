@@ -9,9 +9,9 @@ The code and written drafts are included, but the following items require the ca
 - [ ] Configure Supabase and run `supabase.sql`.
 - [ ] Configure a server-side LLM key and matching input/output price environment variables; configure the provider's $5/day hard limit where supported.
 - [ ] Configure Resend and verify the sender domain/address.
-- [ ] Deploy the frontend to Vercel and API to Render (or equivalent); replace the placeholder Render URL in `vercel.json`.
-- [ ] Verify the live app and API are reachable from a clean browser session.
-- [ ] Verify AI success, AI timeout/failure, invalid JSON/schema fallback, and daily-budget exhaustion.
+- [ ] Deploy the single Express + Vite service to Render (or an equivalent same-origin Node host) using `render.yaml`; configure `APP_URL` and verify report/social metadata routes.
+- [ ] Verify the live app and API are reachable from a clean browser session, including `/api/health`, `/r/:id`, and `/og/:id.svg`.
+- [ ] Verify AI success, AI timeout/failure, invalid JSON/schema fallback, daily-budget exhaustion, and explicit confirmation of inferred workload fields.
 - [ ] Verify lead persistence, email delivery, public report privacy, and dynamic OG/Twitter preview.
 - [ ] Run Lighthouse on the deployed mobile URL: Performance ≥85, Accessibility ≥90, Best Practices ≥90. Save evidence.
 - [ ] Capture three real screenshots into `docs/screenshots/` and record a real demo video URL in `README.md`.
@@ -28,4 +28,4 @@ The code and written drafts are included, but the following items require the ca
 - Provider pricing snapshots can change. The engine excludes cache-write/storage charges, long-context tiers, regional premiums, tools, multimodal tokens, taxes, and negotiated discounts.
 - Quality tiers are screening heuristics. They do not prove quality equivalence; use task-specific evaluation data before switching production traffic.
 - The per-IP rate limiter is process-local. Use one API instance for this MVP or move it to Redis before horizontal scaling.
-- The daily LLM reservation is durable and conservative, but its correctness depends on setting the configured model's exact token prices and output cap. Keep a provider-side hard spend limit as defense in depth.
+- Batch and cache discounts are calculated on disjoint traffic where the provider's rules prohibit stacking. The daily LLM reservation is durable and conservative, but its correctness depends on setting the configured model's exact token prices and output cap. Keep a provider-side hard spend limit as defense in depth.
