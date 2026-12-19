@@ -30,7 +30,7 @@ Requirements: Node.js 20+, npm.
 
 ```bash
 npm install
-cp .env.example .env
+copy .env.example .env
 npm run dev
 ```
 
@@ -56,7 +56,7 @@ npm run start
 | `MAX_INTAKE_CHARS` | AI intake | Defaults to 4,000 |
 | `LLM_INPUT_PRICE_PER_MILLION` | AI budget reservation | Set to the configured intake model input price |
 | `LLM_OUTPUT_PRICE_PER_MILLION` | AI budget reservation | Set to the configured intake model output price (Groq GPT-OSS 120B default: 0.71) |
-| `LLM_MAX_COMPLETION_TOKENS` | AI intake | Completion budget; default 4,000, capped at 8,000; budget reservation includes this amount |
+| `LLM_MAX_COMPLETION_TOKENS` | AI intake | Completion budget; default 8,000, capped at 8,000; budget reservation includes this amount |
 | `SUPABASE_URL` | Leads/reports | Supabase project URL |
 | `SUPABASE_SERVICE_ROLE_KEY` | Leads/reports | Server-only service-role key; never commit it |
 | `RESEND_API_KEY` | Email | Optional until transactional email is configured |
@@ -95,11 +95,11 @@ See `VERIFICATION.md` for exactly what was checked in this build session and `FI
 - Current model pricing and availability must be reconfirmed against provider pages before submission and before production use.
 - Cache write/storage charges, long-context tiers, regional premiums, tools, image/audio tokens, and negotiated prices are not modeled in this MVP.
 - Model quality is task-specific. Benchmark links are evidence for a candidate tier, not a substitute for a private evaluation set.
-- The daily AI budget uses an atomic, durable Supabase reservation with a conservative maximum-token estimate and 25% buffer. Set the two intake-model price variables accurately and configure a provider-side $5/day hard spend limit where supported as a second control. The per-IP rate limiter is process-local; move it to Redis before running multiple API instances.
+- The daily AI budget uses an atomic, durable Supabase reservation with a conservative maximum-token estimate and 25% buffer. The default AI completion budget is 8,000 tokens; the server returns an explicit truncation error if the provider still cannot finish valid JSON. Set the two intake-model price variables accurately and configure a provider-side $5/day hard spend limit where supported as a second control. The per-IP rate limiter is process-local; move it to Redis before running multiple API instances.
 
 ## Deployment
 
-See [`DEPLOY_FREE.md`](./DEPLOY_FREE.md) for the single-service Render deployment guide. The included Render Starter plan may incur charges; verify current plan pricing before creating the service. Keep all service-role and provider keys in the backend host's secret environment only.
+See [`DEPLOY_FREE.md`](./DEPLOY_FREE.md) for the single-service Render deployment guide. The included Render free plan may spin down after inactivity and have cold starts; verify current limits before using it for a timed assessment. Keep all service-role and provider keys in the backend host's secret environment only.
 
 
 ## Final setup notes

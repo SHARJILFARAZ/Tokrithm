@@ -42,3 +42,8 @@
 **Learned:** Not yet recorded.
 **Stuck on:** Not yet recorded.
 **Tomorrow:** Final verification, deploy, record demo, and submit only after all required checks pass.
+
+## Audit refresh — 2026-12-20 (AI-assisted code changes; candidate hours not recorded)
+**Changed:** Refreshed the model catalog against provider pricing pages; corrected GPT-4o baseline rates, Gemini rates, added Claude Opus 5.5, removed Mistral cached-input assumptions not present in the pricing table, and added official source links. Corrected annual savings rounding to reconcile with the displayed monthly amount. Public report projection now preserves workload names and stable IDs, and successful report loads clear the loading notice. Lead persistence and transactional email delivery now report independent outcomes. AI intake defaults to an 8,000-token completion budget and returns an explicit truncation message. Added `.env.example` and `.nvmrc`.
+**Verification:** The supplied ZIP did not include `node_modules`. `npm ci` timed out while fetching the npm registry in this environment; offline install also failed because the required package tarball was not cached. Therefore lint, typecheck, tests, and production build have not been rerun on this package. Candidate must run the full verification sequence on Windows before deployment.
+**Still external:** Supabase credentials/schema execution, provider keys, Resend sender verification, live deployment, customer interviews, real screenshots/demo, and final Lighthouse checks remain unverified.

@@ -29,3 +29,19 @@ The code and written drafts are included, but the following items require the ca
 - Quality tiers are screening heuristics. They do not prove quality equivalence; use task-specific evaluation data before switching production traffic.
 - The per-IP rate limiter is process-local. Use one API instance for this MVP or move it to Redis before horizontal scaling.
 - Batch and cache discounts are calculated on disjoint traffic where the provider's rules prohibit stacking. The daily LLM reservation is durable and conservative, but its correctness depends on setting the configured model's exact token prices and output cap. Keep a provider-side hard spend limit as defense in depth.
+
+## Final audit update (2026-12-20)
+
+- [x] Corrected the legacy GPT-4o baseline to the current published standard input/output prices ($2.50/$10 per 1M tokens) and updated the provider catalog snapshot.
+- [x] Removed unsupported Mistral cached-input assumptions; retained only cache-read rates present in the provider's public catalog.
+- [x] Added Claude Opus 5.5 to the catalog and refreshed Gemini price entries against the current Google Cloud Model Garden table.
+- [x] Preserved original workload names and IDs in public report records; public projection remains allowlisted and excludes lead email/company data.
+- [x] Cleared the stale “Loading your saved report…” notice after a successful public-report fetch.
+- [x] Made annual savings round from the displayed monthly savings so the annual and monthly KPI values reconcile to cents.
+- [x] Increased the default AI completion budget to 8,000 tokens and added a clear response-truncation error path.
+- [x] Separated lead persistence success from optional email-delivery success to avoid duplicate lead submissions after a mail-provider failure.
+- [x] Added official pricing-source links to workload recommendations and dated the report's pricing snapshot.
+- [ ] Reinstall dependencies and rerun lint/typecheck/tests/build on the candidate's Windows machine; this packaging environment could not complete `npm ci` because the npm registry download timed out.
+- [ ] Deploy and verify a saved public report against the configured Supabase project; this cannot be verified without the candidate's environment secrets and live deployment.
+- [ ] Configure a verified Resend sender and confirm actual inbox delivery; this cannot be completed without a domain or verified sender owned by the candidate.
+- [ ] Complete genuine customer conversations, add real screenshots/demo, and replace unrecorded build-log entries; these require candidate action and must not be fabricated.

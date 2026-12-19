@@ -2,7 +2,7 @@
 
 Tokrithm now deploys as one same-origin Node/Express service. Express serves the Vite production build, API endpoints, saved-report routes, OG images, and report-specific Open Graph/Twitter metadata. Supabase stores reports/leads and atomic daily AI-budget reservations. Resend sends transactional emails after a verified sender is configured.
 
-**Cost note:** `render.yaml` currently selects Render's `starter` plan for an always-on service. This is not a free-tier promise; check Render's current pricing before creating the service. A free web service may sleep and may not be suitable for a timed evaluation demo.
+**Cost note:** `render.yaml` selects Render's free web-service plan to minimize assessment cost. Free instances can spin down after inactivity and have cold-start delays; check Render's current plan limits before using the URL for a timed evaluation. Upgrade only if always-on availability is essential.
 
 ## 1. Prepare Supabase
 
@@ -30,7 +30,7 @@ Tokrithm now deploys as one same-origin Node/Express service. Express serves the
    - `OPENAI_BASE_URL=https://api.groq.com/openai/v1`.
    - `OPENAI_MODEL=openai/gpt-oss-120b`.
    - `LLM_INPUT_PRICE_PER_MILLION=0.33` and `LLM_OUTPUT_PRICE_PER_MILLION=0.71` for the configured Groq intake model.
-   - `LLM_MAX_COMPLETION_TOKENS=4000`, `DAILY_LLM_BUDGET_USD=5`, and `MAX_INTAKE_CHARS=4000`.
+   - `LLM_MAX_COMPLETION_TOKENS=8000`, `DAILY_LLM_BUDGET_USD=5`, and `MAX_INTAKE_CHARS=4000`.
    - `TRUST_PROXY=true` for Render's proxy setup.
    - `RESEND_API_KEY` and `EMAIL_FROM` only after verifying the sender in Resend.
 5. Deploy and open `https://YOUR-RENDER-SERVICE.onrender.com/api/health`.

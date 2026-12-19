@@ -11,7 +11,7 @@ OPENAI_BASE_URL=https://api.groq.com/openai/v1
 OPENAI_MODEL=openai/gpt-oss-120b
 LLM_INPUT_PRICE_PER_MILLION=0.33
 LLM_OUTPUT_PRICE_PER_MILLION=0.71
-LLM_MAX_COMPLETION_TOKENS=4000
+LLM_MAX_COMPLETION_TOKENS=8000
 DAILY_LLM_BUDGET_USD=5
 ```
 
@@ -44,3 +44,10 @@ Use an address on the verified domain. Do not use `reports@example.com` in produ
 - Deploy the single same-origin Express + Vite service using `render.yaml`.
 - Set `APP_URL` to the Render service URL, without a trailing slash.
 - Configure `EMAIL_FROM` to the verified sender. Express serves the frontend, `/api/*`, `/r/:id`, `/report/:id`, and `/og/:id.svg` from one origin.
+
+## Intake token budget and email delivery notes (2026-12-20)
+
+- AI intake reserves the configured maximum completion budget before calling the model. The default completion budget is now 8,000 tokens (maximum 8,000) to reduce truncated JSON responses. If the provider still ends with `finish_reason=length`, the API returns an actionable 422 response and leaves manual entry available.
+- The server validates all AI fields against the catalog and schema. It does not invent unresolved provider/model identities or silently coerce placeholder numeric values.
+- Lead capture is persisted independently from email delivery. If Resend is unavailable or delivery fails, the API reports that the lead was saved and email was not sent, rather than making the user submit the lead again.
+- A custom sending domain is not required to deploy the application, but it is normally required to send transactional mail to arbitrary recipients. Resend's test sender is restricted to verified/test recipients; do not claim customer email delivery works until a real inbox test succeeds. Never commit provider keys or paste them into GitHub issues.

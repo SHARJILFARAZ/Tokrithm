@@ -2,7 +2,7 @@ services:
   - type: web
     name: tokrithm
     runtime: node
-    plan: starter
+    plan: free
     buildCommand: npm ci && npm run build
     startCommand: npm run start
     healthCheckPath: /api/health
@@ -26,7 +26,7 @@ services:
       - key: LLM_OUTPUT_PRICE_PER_MILLION
         value: 0.71
       - key: LLM_MAX_COMPLETION_TOKENS
-        value: 4000
+        value: 8000
       - key: DAILY_LLM_BUDGET_USD
         value: 5
       - key: MAX_INTAKE_CHARS
