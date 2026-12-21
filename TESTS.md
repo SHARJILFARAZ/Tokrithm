@@ -1,29 +1,57 @@
-# Automated tests
+# Tests and quality checks
 
-Run all automated tests with `npm test` (Vitest). Run static checks with `npm run typecheck` and production compilation with `npm run build`.
+## Automated test suite
 
-| File | Test | Coverage |
-|---|---|---|
-| `tests/engine.test.ts` | Calculates per-token monthly cost | Confirms request volume × input/output tokens × published per-token rates. |
-| `tests/engine.test.ts` | Frontier quality guardrail | Confirms `must stay frontier` does not downgrade to a lower tier. |
-| `tests/engine.test.ts` | Task eligibility | Confirms the selected candidate supports the workload task. |
-| `tests/engine.test.ts` | Spend monotonicity | Confirms non-negative levers do not increase final spend. |
-| `tests/engine.test.ts` | Batch share | Confirms batch savings depend on the eligible traffic share. |
-| `tests/engine.test.ts` | Cache prefix | Confirms cache savings depend on repeated input tokens, not output tokens. |
-| `tests/engine.test.ts` | No batch/routing double count | Confirms routing is restricted to the non-batch share. |
-| `tests/engine.test.ts` | Sequential lever accounting | Confirms all sequential lever contributions sum to the reported savings without double counting. |
-| `tests/engine.test.ts` | Meterline order | Confirms the 20% committed-capacity discount is applied to residual spend. |
-| `tests/engine.test.ts` | Report aggregation | Confirms multi-line aggregation and monthly-to-annual arithmetic. |
-| `tests/engine.test.ts` | Valid LLM schema | Accepts a valid structured extraction. |
-| `tests/engine.test.ts` | Malformed LLM schema | Rejects incomplete provider output. |
-| `tests/engine.test.ts` | Unsupported task enum | Rejects invented task labels from model output. |
-| `tests/engine.test.ts` | Lead schema | Accepts a valid email/report ID and rejects invalid values. |
-| `tests/engine.test.ts` | Model name resolution | Resolves display names to exact provider catalog IDs. |
-| `tests/engine.test.ts` | Provider isolation | Refuses a model name when paired with the wrong provider. |
-| `tests/engine.test.ts` | ID normalization | Handles punctuation/case variation without cross-provider guessing. |
+The Windows working-copy run on 21 December 2026 completed with **50 tests passing across 2 test files**.
 
-**Expected count after this update:** 17 tests. The original suite had 14 tests; three model-catalog resolution tests were added. Run `npm test` locally to confirm the current count. The assignment minimum is 8 tests, including 5 cost-engine and 2 LLM-output tests.
+| Test file | Scope |
+|---|---|
+| `tests/engine.test.ts` | 36 tests covering deterministic cost calculations, model eligibility, quality floors, sequential savings levers, report aggregation and structured-input validation |
+| `tokenpilot/tests/engine.test.ts` | 14 tests in the nested TokenPilot project copy; these are part of the local `vitest run` result but the nested folder is not part of the Tokrithm release commit |
 
-## Manual integration checks still required
+The Tokrithm root suite is therefore 36 tests; the combined command output reported 50 tests because Vitest also discovered the nested TokenPilot suite.
 
-The automated suite does not prove a live provider key, Supabase project, Resend sender, deployment, rate limiting across multiple instances, OG rendering in social crawlers, or Lighthouse thresholds. Run and record these separately before claiming production readiness.
+## Required local commands
+
+```bash
+npm ci
+npm run typecheck
+npm run lint
+npm test
+npm run build
+npm audit
+```
+
+Recorded Windows results:
+
+| Check | Result |
+|---|---|
+| `npm ci` | Completed; 0 vulnerabilities reported by install |
+| `npm run typecheck` | Passed |
+| `npm run lint` | Passed |
+| `npm test` | 50 passed across 2 files (36 root Tokrithm tests and 14 nested TokenPilot tests) |
+| `npm run build` | Passed |
+| `npm audit` | 0 vulnerabilities at the time of the check |
+
+## Important scope distinction
+
+The 50-test result includes the nested `tokenpilot/` project. It should not be described as 50 Tokrithm-specific tests. The root Tokrithm test file contains 36 tests. If the nested project is removed from the release repository, rerun `npm test` and update the combined count accordingly.
+
+The build emitted a large-chunk warning before the Vite chunking adjustment. After moving the Recharts import behind a lazy-loaded chart component and removing `recharts` from the initial manual vendor chunk, the build produced a separate lazy chart asset and completed successfully.
+
+## Manual integration evidence
+
+The following workflows were exercised in the deployed application during project work:
+
+- Plain-English workload intake and review of extracted workload fields.
+- Optimization result generation and savings breakdown.
+- PDF/print report generation.
+- Public report link retrieval.
+- Email report delivery to the configured verified test inbox.
+- API health endpoint response.
+
+A successful email to the configured verified inbox does not prove delivery to arbitrary external recipients. A health response showing configured integrations does not prove every downstream operation under all conditions.
+
+## Coverage still distinct from unit tests
+
+Unit tests do not establish provider uptime, live price correctness, social-crawler rendering, multi-instance rate limiting, email deliverability to arbitrary domains, or commercial eligibility for committed capacity. These require separate integration checks and operational evidence.

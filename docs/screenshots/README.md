@@ -1,6 +1,12 @@
-Capture these from the actual running/deployed app before submitting:
-1. 01-landing.png — desktop landing page.
-2. 02-workload-builder.png — builder with multiple lines and range controls.
-3. 03-results.png — results chart, model comparisons, and assumptions.
+# Product screenshots
 
-Do not use generated mockups or placeholder UI images as proof of a working deployed application.
+Store privacy-reviewed, genuine screenshots of the deployed Tokrithm application here.
+
+Expected filenames referenced by the root README:
+
+- `01-landing.png`
+- `02-workload-intake.png`
+- `03-optimization-results.png`
+- `04-generated-report.png`
+
+Before committing, confirm each image exists and redact personal email addresses, company information, access tokens, API keys and private report identifiers. Do not replace product screenshots with mockups or illustrative images.
