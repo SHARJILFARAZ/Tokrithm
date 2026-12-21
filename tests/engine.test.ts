@@ -24,6 +24,7 @@ describe('deterministic cost engine',()=>{
  it('reconciles a published-price support workload end-to-end without optimistic DeepSeek off-peak assumptions',()=>{const workload:Workload={id:'support',name:'Real-time Customer Support',provider:'OpenAI',modelId:'gpt-4o',requests:180000,inputTokens:2400,outputTokens:420,task:'chat',quality:'must stay frontier',repeatedPrefix:.35,batchShare:0};const result=optimizeLine(workload);expect(result.currentCost).toBeCloseTo(1836,8);expect(result.optimizedModel.id).toBe('mistral-large-4');expect(result.optimizedModelCost).toBeCloseTo(461.16,8);expect(result.levers.find(x=>x.name==='Prompt caching')!.amount).toBeCloseTo(95.256,8);expect(result.finalCost).toBeCloseTo(292.7232,8);});
  it('uses conservative published DeepSeek peak rates when schedule is unknown',()=>{const pro=models.find(model=>model.id==='deepseek-v4-pro')!;const flash=models.find(model=>model.id==='deepseek-flash')!;expect(pro.input).toBe(1.32);expect(pro.output).toBe(3.96);expect(pro.cachedInput).toBe(.044);expect(flash.input).toBe(.3);expect(flash.output).toBe(1.2);expect(flash.cachedInput).toBe(.006);});
  it('does not invent Groq cached-input prices absent from the official model price table',()=>{expect(models.find(model=>model.id==='openai/gpt-oss-120b')!.cachedInput).toBeUndefined();expect(models.find(model=>model.id==='openai/gpt-oss-20b')!.cachedInput).toBeUndefined();});
+ it('includes Groq Qwen 3.8 27B at the published standard text-token rates',()=>{const qwen=models.find(model=>model.id==='qwen/qwen3.8-27b')!;expect(qwen.input).toBe(.8);expect(qwen.output).toBe(4);expect(qwen.tier).toBe('balanced');});
  it('uses the current OpenAI Astra catalog model identifier',()=>{expect(models.some(model=>model.id==='gpt-6.3-astra')).toBe(true);expect(models.some(model=>model.id==='gpt-6.2-astra')).toBe(false);});
 
 });
@@ -61,5 +62,11 @@ describe('AI intake output normalization',()=>{
  it('leaves non-numeric placeholder strings invalid instead of guessing',()=>{
   const result=normalizeIntakePayload({workloads:[{provider:'OpenAI',modelId:'gpt-4o',requests:'PLACEHOLDER'}],inferredFields:[]},catalog) as any;
   expect(typeof result.workloads[0].requests).toBe('string');
+ });
+ it('collapses exact duplicate workload rows without collapsing distinct workloads',()=>{
+  const row={name:'Support',provider:'OpenAI',modelId:'gpt-4o',requests:100,inputTokens:100,outputTokens:20,task:'chat',quality:'good enough is fine',repeatedPrefix:0,batchShare:0};
+  const result=normalizeIntakePayload({workloads:[row,{...row},{...row,name:'Nightly support'}],inferredFields:[{lineIndex:1,field:'requests',reason:'Estimated'}]},catalog) as any;
+  expect(result.workloads).toHaveLength(2);
+  expect(result.inferredFields[0].lineIndex).toBe(0);
  });
 });

@@ -5,7 +5,7 @@ import type {Model,TaskType} from '../types';
  * This is a dated snapshot, not a live quote. Quality tiers are screening
  * heuristics only and must not be interpreted as benchmark equivalence.
  */
-export const PRICING_SNAPSHOT_DATE = '2026-12-20';
+export const PRICING_SNAPSHOT_DATE = '2026-12-21';
 const all:TaskType[]=['chat','classification/extraction','summarisation','code generation','RAG/Q&A','agentic/multi-step'];
 const routine:TaskType[]=['classification/extraction','summarisation','chat'];
 export const models:Model[]=[
@@ -27,7 +27,8 @@ export const models:Model[]=[
  {id:'deepseek-v4-pro',provider:'DeepSeek',name:'DeepSeek V4-Pro',input:1.32,output:3.96,cachedInput:.044,tier:'frontier',tasks:all,qualityNote:'Conservative peak-hour rates. Off-peak rates are half; cache-hit rates also vary by peak/off-peak schedule. No batch discount assumed.',source:'https://api-docs.deepseek.com/quick_start/pricing/'},
  {id:'deepseek-flash',provider:'DeepSeek',name:'DeepSeek V4.1 Flash',input:.3,output:1.2,cachedInput:.006,tier:'balanced',tasks:all,qualityNote:'Conservative peak-hour rates. Off-peak rates are half; cache-hit rates also vary by peak/off-peak schedule. No batch discount assumed.',source:'https://api-docs.deepseek.com/quick_start/pricing/'},
  {id:'openai/gpt-oss-120b',provider:'Groq',name:'GPT OSS 120B on Groq',input:.33,output:.71,batchDiscount:.5,tier:'balanced',tasks:all,qualityNote:'Groq-hosted open-weight model. Batch API is 50% off and does not stack with caching; no cached-input rate is listed.',source:'https://console.groq.com/docs/models'},
- {id:'openai/gpt-oss-20b',provider:'Groq',name:'GPT OSS 20B on Groq',input:.17,output:.36,batchDiscount:.5,tier:'economy',tasks:routine,qualityNote:'Groq-hosted open-weight model. Batch API is 50% off and does not stack with caching; no cached-input rate is listed.',source:'https://console.groq.com/docs/models'}
+ {id:'openai/gpt-oss-20b',provider:'Groq',name:'GPT OSS 20B on Groq',input:.17,output:.36,batchDiscount:.5,tier:'economy',tasks:routine,qualityNote:'Groq-hosted open-weight model. Batch API is 50% off and does not stack with caching; no cached-input rate is listed.',source:'https://console.groq.com/docs/models'},
+ {id:'qwen/qwen3.8-27b',provider:'Groq',name:'Qwen 3.8 27B on Groq',input:.8,output:4,batchDiscount:0,tier:'balanced',tasks:all,qualityNote:'Groq-hosted Qwen 3.8 27B production model. Standard text-token rates shown; no batch discount is assumed. Validate task quality before routing.',source:'https://console.groq.com/docs/models'}
 ];
 export const getModel=(id:string,provider?:string)=>models.find(m=>m.id===id&&(!provider||m.provider===provider))??models.find(m=>m.id===id)??models[0];
 export const getProviderModels=(provider:string)=>models.filter(m=>m.provider===provider);

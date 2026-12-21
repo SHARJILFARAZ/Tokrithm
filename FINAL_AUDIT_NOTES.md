@@ -39,3 +39,16 @@ Combined sample: current spend **$2,636.00/month**; optimized modeled spend **$3
 - Add genuine screenshots and a recorded demo video.
 - Conduct and document the required real customer conversations; do not fabricate them.
 - Run Lighthouse on the deployed site and confirm assignment thresholds.
+
+
+## Additional final-package audit — 2026-12-21
+
+- Added Groq Qwen 3.8 27B as a third distinct priced text model ($0.80 input / $4.00 output per MTok) using the official Groq supported-model table. No cache or batch discount is assumed for this entry.
+- DeepSeek remains at two distinct publicly priced text API SKUs in the official pricing table. No fabricated third model or duplicate Flash alias was added; the three-model-per-provider requirement remains a disclosed DeepSeek catalogue limitation.
+- Added Meterline committed-capacity savings to the savings contribution chart, so all five optimization levers appear in the visualization.
+- Replaced generic aggregate optimization descriptions with lever-specific explanations and made model tier names more readable in the comparison table.
+- Hard-clamped the application-side daily LLM budget to a maximum of USD $5 even if the environment variable is accidentally set higher. Also hard-clamped intake text to 4,000 characters.
+- Updated `SECURITY.md` and README to document the actual body-size, per-IP, input-length, and daily-budget controls.
+
+### Verification limitation
+- The package's dependency manifest and lockfile are still the versions present in the uploaded ZIP (Vitest 2.1.9 and Zod 3.25.76 in the lockfile). A fresh `npm ci` attempt in this environment timed out while contacting the npm registry. Do not treat prior local test results as proof that these edits pass. Run the complete verification commands on Windows or let GitHub Actions install dependencies and provide a green run before deploying.

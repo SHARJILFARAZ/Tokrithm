@@ -50,5 +50,37 @@ export function normalizeIntakePayload(value: unknown, catalog: readonly IntakeC
     return workload;
   });
 
-  return { ...payload, workloads, inferredFields };
+  // LLMs sometimes repeat an identical workload row when asked to compare
+  // alternatives. Collapse exact duplicates only; distinct workloads remain.
+  const uniqueWorkloads: unknown[] = [];
+  const oldToNew = new Map<number, number>();
+  const fingerprints = new Map<string, number>();
+  workloads.forEach((entry, oldIndex) => {
+    if (!entry || typeof entry !== 'object' || Array.isArray(entry)) {
+      oldToNew.set(oldIndex, uniqueWorkloads.length);
+      uniqueWorkloads.push(entry);
+      return;
+    }
+    const w = entry as Record<string, unknown>;
+    const fingerprint = [w.name, w.provider, w.modelId, w.requests, w.inputTokens,
+      w.outputTokens, w.task, w.quality, w.repeatedPrefix, w.batchShare]
+      .map(value => String(value ?? '').trim().toLowerCase()).join('|');
+    const existing = fingerprints.get(fingerprint);
+    if (existing !== undefined) {
+      oldToNew.set(oldIndex, existing);
+      return;
+    }
+    const nextIndex = uniqueWorkloads.length;
+    fingerprints.set(fingerprint, nextIndex);
+    oldToNew.set(oldIndex, nextIndex);
+    uniqueWorkloads.push(entry);
+  });
+
+  const dedupedInferred = inferredFields.flatMap((field: any) => {
+    if (!field || typeof field !== 'object' || !Number.isInteger(field.lineIndex)) return [];
+    const lineIndex = oldToNew.get(field.lineIndex);
+    return lineIndex === undefined ? [] : [{ ...field, lineIndex }];
+  });
+
+  return { ...payload, workloads: uniqueWorkloads, inferredFields: dedupedInferred };
 }

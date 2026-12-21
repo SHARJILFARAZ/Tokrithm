@@ -10,7 +10,7 @@ const app=express();
 app.set('trust proxy', process.env.TRUST_PROXY === 'false' ? false : 1);
 app.use(cors({origin:(process.env.APP_URL??'http://localhost:5173').split(',').map(value=>value.trim()).filter(Boolean)}));
 app.use(express.json({limit:'32kb'}));
-const dailyLimit=Number(process.env.DAILY_LLM_BUDGET_USD??5); const maxChars=Number(process.env.MAX_INTAKE_CHARS??4000);
+const configuredDailyLimit=Number(process.env.DAILY_LLM_BUDGET_USD??5); const dailyLimit=Math.min(5,configuredDailyLimit); const configuredMaxChars=Number(process.env.MAX_INTAKE_CHARS??4000); const maxChars=Number.isFinite(configuredMaxChars)?Math.min(4000,Math.max(1,configuredMaxChars)):4000;
 const ipHits=new Map<string,{start:number,count:number}>();
 function rateLimit(req:express.Request,res:express.Response,next:express.NextFunction){const ip=req.ip??'unknown';const now=Date.now();if(ipHits.size>5000){for(const [key,value] of ipHits){if(now-value.start>60_000)ipHits.delete(key);}}const item=ipHits.get(ip);if(!item||now-item.start>60_000){ipHits.set(ip,{start:now,count:1});return next();}if(item.count>=20)return res.status(429).json({error:'Rate limit reached. Try again in one minute.'});item.count++;next();}
 app.use('/api',rateLimit);

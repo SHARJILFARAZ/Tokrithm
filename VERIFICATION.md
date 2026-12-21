@@ -39,3 +39,31 @@
 - Add three genuine product screenshots and a recorded demo URL to the README.
 - Confirm Lighthouse mobile thresholds and a green latest GitHub Actions run.
 - Recheck every provider's model IDs, prices, caching, batch support, and quality mapping immediately before submission; the catalog is a dated planning snapshot, not a live quote API.
+
+
+## Final ZIP audit update (2026-12-21)
+
+### Source changes made in this audit
+- Added Groq Qwen 3.8 27B with the current published Groq standard rates ($0.80 input / $4.00 output per MTok), without assuming caching or batch discounts.
+- Included the Meterline capacity lever in the savings contribution chart.
+- Added distinct tier labels (Frontier / Balanced / Economy) in the comparison table.
+- Replaced repeated generic aggregate lever descriptions with lever-specific explanations.
+- Enforced a maximum USD $5/day application budget even if `DAILY_LLM_BUDGET_USD` is configured higher.
+- Enforced a maximum 4,000-character AI intake limit even if `MAX_INTAKE_CHARS` is configured higher; invalid configuration falls back to 4,000.
+- Documented the 32 KB JSON body limit and 20 API requests per IP per 60-second process-local rate limit.
+- Added a unit test for the Groq Qwen 3.8 27B pricing row.
+
+### Execution results in this audit environment
+- `npm ci --ignore-scripts --no-audit --no-fund`: timed out while accessing the npm registry.
+- `npm test`: could not start because the extracted `node_modules` archive did not contain the Vitest executable (`vitest: not found`).
+- Lint, typecheck, and production build therefore could not be run on the final edited source in this environment.
+- Do not claim this package is fully tested. Run `npm ci`, `npm test`, `npm run lint`, `npm run typecheck`, and `npm run build` on Windows or verify a green GitHub Actions run before deploying.
+
+### Release blockers that cannot be solved by editing this ZIP
+- Three genuine customer conversations with exact quotes are still not present.
+- The six-day build log has unrecorded days; do not invent candidate hours or activity.
+- The README demo video and genuine screenshots are still missing.
+- Mobile Lighthouse scores have not been measured in this audit.
+- Current source ZIP has no `.git` metadata, so the five-distinct-day commit requirement cannot be verified here.
+- The uploaded package manifest/lockfile still resolves Vitest 2.1.9 and Zod 3.25.76. A previous separate local working-copy upgrade was not present in this ZIP.
+- DeepSeek's official API pricing page currently lists only two distinct priced text model SKUs. The third model requirement remains a disclosed catalogue gap rather than a fabricated duplicate.

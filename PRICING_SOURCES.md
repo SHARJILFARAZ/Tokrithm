@@ -1,6 +1,6 @@
 # Pricing sources
 
-**Catalog snapshot: 2026-12-20.** USD per 1 million text tokens. This is a dated public list-price snapshot, not a live pricing API or customer quote. Re-check provider pages before using estimates for procurement. Rates can vary by region, context length, service tier, peak/off-peak schedule, modality, caching eligibility and negotiated contract.
+**Catalog snapshot: 2026-12-21.** USD per 1 million text tokens. This is a dated public list-price snapshot, not a live pricing API or customer quote. Re-check provider pages before using estimates for procurement. Rates can vary by region, context length, service tier, peak/off-peak schedule, modality, caching eligibility and negotiated contract.
 
 ## OpenAI
 - GPT-6.3 Astra: $8 input / $40 output; cached input $0.40.
@@ -36,12 +36,15 @@
 - DeepSeek V4-Pro API ID `deepseek-v4-pro`: peak $1.32 input / $3.96 output; peak cache-hit input $0.044.
 - DeepSeek V4.1 Flash API ID `deepseek-flash`: peak $0.30 / $1.20; peak cache-hit input $0.006.
 - Peak rates are used as the conservative default because the application does not ask users to specify request time. Off-peak rates are half the peak rates. Cache-hit prices also vary by schedule. No batch discount is assumed.
+- The current official API pricing table exposes two text API SKUs. Do not invent a third distinct model or duplicate the Flash SKU to make the count look like three.
 - Source: [DeepSeek model and pricing documentation](https://api-docs.deepseek.com/quick_start/pricing/).
 
 ## Groq (hosted open-weight)
 - GPT OSS 120B API ID `openai/gpt-oss-120b`: $0.33 input / $0.71 output.
 - GPT OSS 20B API ID `openai/gpt-oss-20b`: $0.17 / $0.36.
-- Groq's Batch API supports these models at 50% off, and batch pricing does not stack with prompt caching. No cached-input price is modeled because the current official model table does not list one.
+- Qwen 3.8 27B API ID `qwen/qwen3.8-27b`: $0.80 / $4.00. This is a currently listed production model; no batch discount or cached-input price is assumed.
+- Groq's Batch API supports GPT-OSS models at 50% off, and batch pricing does not stack with prompt caching. No cached-input price is modeled because the current official model table does not list one for these SKUs.
+- The current public model page lists only two GPT-OSS SKUs with published per-token prices plus Qwen 3.8 27B. The catalog includes these three text models, but their quality tiers remain conservative heuristics, not a benchmark ranking.
 - Source: [Groq supported models and prices](https://console.groq.com/docs/models), [Batch API](https://console.groq.com/docs/batch).
 
 ## Calculation boundaries

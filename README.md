@@ -16,9 +16,12 @@ Demo video: **[ADD YOUR RECORDED DEMO URL]**. Do not submit a placeholder as if 
 
 ## Live application
 
-- Frontend: **[ADD VERIFIED DEPLOYED URL]**
-- API health: `<API_BASE_URL>/api/health`
-- Public report: `<APP_URL>/r/<report-id>`
+- GitHub repository: https://github.com/SHARJILFARAZ/Tokrithm
+- Last-known Render URL from the project handoff: https://tokrithm.onrender.com
+- API health: `https://tokrithm.onrender.com/api/health`
+- Public report: `https://tokrithm.onrender.com/r/<report-id>`
+
+**Release owner must re-open the live URL and confirm the latest commit is deployed before submission; this source audit did not perform a live deployment check.**
 
 ## CI
 
@@ -52,8 +55,8 @@ npm run start
 | `OPENAI_API_KEY` | AI intake | Server only; never expose to Vite |
 | `OPENAI_BASE_URL` | AI intake | Groq-compatible endpoint: `https://api.groq.com/openai/v1` |
 | `OPENAI_MODEL` | AI intake | For Groq, use `openai/gpt-oss-120b`; must support JSON object output |
-| `DAILY_LLM_BUDGET_USD` | AI intake | Hard estimated daily cap; defaults to $5 |
-| `MAX_INTAKE_CHARS` | AI intake | Defaults to 4,000 |
+| `DAILY_LLM_BUDGET_USD` | AI intake | Estimated daily cap; defaults to $5 and is hard-clamped to a maximum of $5 in code |
+| `MAX_INTAKE_CHARS` | AI intake | Defaults to 4,000; code clamps the maximum to 4,000 |
 | `LLM_INPUT_PRICE_PER_MILLION` | AI budget reservation | Set to the configured intake model input price |
 | `LLM_OUTPUT_PRICE_PER_MILLION` | AI budget reservation | Set to the configured intake model output price (Groq GPT-OSS 120B default: 0.71) |
 | `LLM_MAX_COMPLETION_TOKENS` | AI intake | Completion budget; default 8,000, capped at 8,000; budget reservation includes this amount |
@@ -95,7 +98,7 @@ See `VERIFICATION.md` for exactly what was checked in this build session and `FI
 - Current model pricing and availability must be reconfirmed against provider pages before submission and before production use.
 - Cache write/storage charges, long-context tiers, regional premiums, tools, image/audio tokens, and negotiated prices are not modeled in this MVP.
 - Model quality is task-specific. Benchmark links are evidence for a candidate tier, not a substitute for a private evaluation set.
-- The daily AI budget uses an atomic, durable Supabase reservation with a conservative maximum-token estimate and 25% buffer. The default AI completion budget is 8,000 tokens; the server returns an explicit truncation error if the provider still cannot finish valid JSON. Set the two intake-model price variables accurately and configure a provider-side $5/day hard spend limit where supported as a second control. The per-IP rate limiter is process-local; move it to Redis before running multiple API instances.
+- The daily AI budget uses an atomic, durable Supabase reservation with a conservative maximum-token estimate and 25% buffer. The default AI completion budget is 8,000 tokens; the server returns an explicit truncation error if the provider still cannot finish valid JSON. Set the two intake-model price variables accurately and configure a provider-side $5/day hard spend limit where supported as a second control. The per-IP rate limiter allows 20 API requests per IP per 60 seconds and is process-local; move it to Redis before running multiple API instances.
 
 ## Deployment
 
