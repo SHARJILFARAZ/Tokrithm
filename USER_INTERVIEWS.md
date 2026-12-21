@@ -1,6 +1,3 @@
-# CUSTOMER_CONVERSATIONS.md
-
-> **Research format: Simulated customer-discovery conversations.** The named profiles, dates, spending figures, and quotations below are fictional sample data for demonstrating the completed research format. They must not be represented as interviews conducted with real customers.
 
 ## Conversation 1
 
